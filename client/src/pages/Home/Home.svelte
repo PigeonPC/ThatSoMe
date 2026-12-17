@@ -12,7 +12,7 @@
         if (result.errorMessage) {
             toastr.error(result.errorMessage);
             user.set(null);
-            navigate("/");
+            navigate("/login");
             return;
         }
 
