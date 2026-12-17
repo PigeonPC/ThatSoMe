@@ -98,9 +98,21 @@ router.post('/auth/signup', async (req, res) => {
 
         const hashedPassword = await hashPassword(password);
 
-        db.prepare(
-            'INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)'
-        ).run(email, username, hashedPassword);
+        db.exec("BEGIN");
+        
+        try {
+            const result = db.prepare(
+                'INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)'
+            ).run(email, username, hashedPassword);
+            db.prepare(
+                'INSERT INTO profiles (user_id, display_name) VALUES (?, ?)'
+            ).run(result.lastInsertRowid, username);
+
+            db.exec("COMMIT");
+        } catch (error) {
+            db.exec("ROLLBACK");
+            throw error;
+        }
 
         try {
             await sendWelcomeEmail(email, username);
