@@ -17,11 +17,6 @@ function isAuthenticated(req, res, next) {
     next();
 };
 
-
-router.get('/auth/dashboard', isAuthenticated, (req, res) => {
-    res.send({ data: "Welcome to your dashboard" });
-});
-
 router.get('/auth/session', isAuthenticated, (req, res) => {
     try {
         const existingUser = db.prepare(
