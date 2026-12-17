@@ -13,6 +13,3 @@ Full Stack Node.js exam project at EK, Autumn 2026.
 - Bcrypt
 - Express-session
 - HTML & CSS
-
-## Status
-Work in progress.
