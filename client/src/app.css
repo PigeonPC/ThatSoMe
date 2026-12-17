@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #242424;
+    color: #eeeeee;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 20px;
+    background-color: #1c1c1c;
+    border-bottom: 1px solid #444444;
+}
+
+nav a {
+    color: #a6a8ff;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+form {
+    max-width: 380px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #303030;
+    border-radius: 12px;
+}
+
+fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+label {
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: #242424;
+    color: #eeeeee;
+    border: 1px solid #505050;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #646cff;
+}
+
+button {
+    padding: 12px 20px;
+    background-color: #646cff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #535bf2;
+}
+
+.dashboard-card {
+    max-width: 380px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #303030;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.dashboard-card h2 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.user-email {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+.dashboard-card button {
+    width: 100%;
+    margin-top: 20px;
+}

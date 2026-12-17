@@ -1,0 +1,23 @@
+{
+  "name": "thatsome-server",
+  "version": "0.1.0",
+  "description": "",
+  "license": "ISC",
+  "author": "PigeonPC",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "create-database": "node database/createDatabase.js --create-database",
+    "update-database": "node database/createDatabase.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "nodemailer": "^10.6.3"
+  }
+}
