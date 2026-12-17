@@ -7,9 +7,10 @@
   "type": "module",
   "main": "app.js",
   "scripts": {
+    "start": "nodemon app.js",
     "create-database": "node database/createDatabase.js --create-database",
     "update-database": "node database/createDatabase.js"
-  },
+},
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
