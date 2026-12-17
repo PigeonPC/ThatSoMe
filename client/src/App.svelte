@@ -1,6 +1,6 @@
 <script>
   import { Router, Route, Link } from "svelte-routing";
-  import Dashboard from "./pages/Dashboard/Dashboard.svelte";
+  import Home from "./pages/Home/Home.svelte";
   import Login from "./pages/Login/Login.svelte";
   import Signup from "./pages/Signup/Signup.svelte";
   import { user } from "./stores/authStore.js";
@@ -29,16 +29,16 @@
 <Router {url}>
   <nav>
     {#if $user}
-      <Link to="/dashboard">Dashboard</Link>
+      <Link to="/">Home</Link>
     {:else}
-      <Link to="/">Login</Link>
+      <Link to="/login">Login</Link>
       <Link to="/signup">Sign up</Link>
     {/if}
   </nav>
 
   <div>
-    <Route path="/"><Login /></Route>
+    <Route path="/login"><Login /></Route>
     <Route path="/signup"><Signup /></Route>
-    <Route path="/dashboard"><Dashboard /></Route>
+    <Route path="/"><Home /></Route>
   </div>
 </Router>

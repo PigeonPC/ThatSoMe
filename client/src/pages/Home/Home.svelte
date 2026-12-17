@@ -33,15 +33,15 @@
         if (result.data) {
             toastr.success(result.data);
             user.set(null);
-            navigate("/");
+            navigate("/login");
         }
     }
 </script>
 
 {#if $user}
-    <h1>Dashboard</h1>
+    <h1>Home</h1>
 
-    <div class="dashboard-card">
+    <div class="home-card">
         <h2>Welcome, {$user.username}!</h2>
         <p>You are now logged in</p>
         <p class="user-email">{$user.email}</p>

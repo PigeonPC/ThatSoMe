@@ -19,7 +19,7 @@
         
         if (result.data) {
             toastr.success(result.data);
-            navigate("/dashboard");
+            navigate("/");
         }
     }
 
