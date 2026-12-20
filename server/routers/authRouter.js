@@ -1,7 +1,9 @@
 import { Router } from 'express';
+
 import db from '../database/connection.js';
 import { hashPassword, comparePassword } from '../util/passwordUtil.js';
 import { sendWelcomeEmail } from '../util/emailUtil.js';
+import { isAuthenticated } from '../middleware/authMiddleware.js';
 
 
 const router = Router();
@@ -10,12 +12,6 @@ const router = Router();
 //  AUTHENTICATION
 // =============================
 
-function isAuthenticated(req, res, next) {
-    if (!req.session.userId) {
-        return res.status(401).send({ errorMessage: "Not authenticated" });
-    }
-    next();
-};
 
 router.get('/auth/session', isAuthenticated, (req, res) => {
     try {
