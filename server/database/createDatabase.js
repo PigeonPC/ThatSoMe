@@ -61,8 +61,10 @@ db.exec(
     background_color TEXT NOT NULL,
     surface_color TEXT NOT NULL,
     title_bar_color TEXT NOT NULL,
-    accent_color TEXT NOT NULL
-    )
+    accent_color TEXT NOT NULL,
+    surface_text_color TEXT NOT NULL,
+    title_bar_text_color TEXT NOT NULL
+)
 `);
 
 // FRIENDSHIPS

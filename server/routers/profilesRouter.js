@@ -3,11 +3,10 @@ import { Router } from 'express';
 import db from '../database/connection.js';
 import { isAuthenticated } from '../middleware/authMiddleware.js';
 
-
 const router = Router();
 
 // ===========================================
-// GET profile
+// GET profile - mood - profile theme
 // ===========================================
 router.get('/api/profiles/me', isAuthenticated, (req, res) => {
     const userId = req.session.userId;
@@ -22,7 +21,9 @@ router.get('/api/profiles/me', isAuthenticated, (req, res) => {
                 profile_themes.background_color,
                 profile_themes.surface_color,
                 profile_themes.title_bar_color,
-                profile_themes.accent_color
+                profile_themes.accent_color,
+                profile_themes.surface_text_color,
+                profile_themes.title_bar_text_color
             FROM profiles
             INNER JOIN users ON profiles.user_id = users.id
             LEFT JOIN moods ON profiles.mood_id = moods.id
@@ -42,7 +43,7 @@ router.get('/api/profiles/me', isAuthenticated, (req, res) => {
 });
 
 // ===========================================
-// PATCH: update profile
+// PATCH: update profile - display name, bio, personal message, mood
 // ===========================================
 router.patch('/api/profiles/me', isAuthenticated, (req, res) => {
     const userId = req.session.userId;
@@ -110,6 +111,74 @@ router.patch('/api/profiles/me', isAuthenticated, (req, res) => {
     }
 });
 
+// ===========================================
+// PUT profile theme
+// ===========================================
+router.put('/api/profiles/me/theme', isAuthenticated, (req, res) => {
+    const userId = req.session.userId;
+
+    try {
+        const {
+            background_color,
+            surface_color,
+            title_bar_color,
+            accent_color,
+            surface_text_color,
+            title_bar_text_color
+        } = req.body ?? {};
+
+        const colors = [
+            background_color,
+            surface_color,
+            title_bar_color,
+            accent_color,
+            surface_text_color,
+            title_bar_text_color
+        ];
+
+        const isValid = colors.every(color =>
+            typeof color === "string" &&
+            /^#[0-9a-fA-F]{6}$/.test(color)
+        );
+
+        if (!isValid) {
+            return res.status(400).send({ errorMessage: "Invalid theme colors" });
+        }
+
+        db.prepare(`
+            INSERT INTO profile_themes (
+                user_id,
+                background_color,
+                surface_color,
+                title_bar_color,
+                accent_color,
+                surface_text_color,
+                title_bar_text_color
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT (user_id) DO UPDATE SET
+                background_color = excluded.background_color,
+                surface_color = excluded.surface_color,
+                title_bar_color = excluded.title_bar_color,
+                accent_color = excluded.accent_color,
+                surface_text_color = excluded.surface_text_color,
+                title_bar_text_color = excluded.title_bar_text_color
+        `).run(
+            userId,
+            background_color,
+            surface_color,
+            title_bar_color,
+            accent_color,
+            surface_text_color,
+            title_bar_text_color
+        );
+
+        res.send({ data: "Profile theme updated successfully" });
+
+    } catch (error) {
+        res.status(500).send({ errorMessage: "Could not update profile theme" });
+    }
+});
 
 // ===========================================
 // GET moods
@@ -119,15 +188,13 @@ router.get('/api/moods', isAuthenticated, (req, res) => {
     try {
         const moods = db.prepare(`
             SELECT * FROM moods
-
         `).all();
 
         res.send({ data: moods });
+
     } catch (error) {
-        res.status(500).send({ errorMessage: "Could not retrieve moods"});
+        res.status(500).send({ errorMessage: "Could not retrieve moods" });
     }
-
 });
-
 
 export default router;
