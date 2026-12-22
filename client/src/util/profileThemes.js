@@ -49,8 +49,8 @@ export const themePresets = [
             background_color: "#110E13",
             surface_color: "#271C28",
             title_bar_color: "#FF429D",
-            accent_color: "#FFE5F3",
-            surface_text_color: "#FFF1F8",
+            accent_color: "#FFA8D7",
+            surface_text_color: "#ff85c2",
             title_bar_text_color: "#110E13"
         }
     }
