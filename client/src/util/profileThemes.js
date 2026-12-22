@@ -35,12 +35,12 @@ export const themePresets = [
     {
         name: "Dreamy",
         colors: {
-            background_color: "#C9C4F5",
-            surface_color: "#EEE8FF",
-            title_bar_color: "#493481",
-            accent_color: "#372D54",
-            surface_text_color: "#372D54",
-            title_bar_text_color: "#F9F5FF"
+            background_color: "#E7C5EA",
+            surface_color: "#FDF0FA",
+            title_bar_color: "#703A78",
+            accent_color: "#966398",
+            surface_text_color: "#4B2C50",
+            title_bar_text_color: "#FFF4FC"
         }
     },
     {

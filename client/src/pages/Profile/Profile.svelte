@@ -123,7 +123,7 @@
 
 
     // =========================================
-    // Save profile theme edit
+    // Save profile theme
     // =========================================
     async function saveProfileTheme(themeDraft) {
         const result = await fetchPut("/api/profiles/me/theme", themeDraft);
@@ -144,7 +144,6 @@
 </script>
 
 <!-- ==================== PROFILE PAGE THEME ==================== -->
-
 <div
     class="profile-page"
     style:--background-color={displayedTheme.background_color}
