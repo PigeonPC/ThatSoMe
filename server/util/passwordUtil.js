@@ -1,6 +1,6 @@
 import bcrypt from 'bcrypt';
 
-const saltRounds = 14;
+const saltRounds = 12;
 
 // sign up
 export async function hashPassword(plainTextPassword) {

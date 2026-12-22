@@ -2,6 +2,7 @@
     import { fetchPost } from "../../util/fetch.js";
     import { navigate } from "svelte-routing";
     import toastr from "toastr";
+    import { refreshSession } from "../../stores/authStore.js";
 
     let email = $state("");
     let password = $state("");
@@ -9,20 +10,25 @@
     async function login(event) {
         event.preventDefault();
 
-        const result = await fetchPost('/auth/login', {email, password});
+        const result = await fetchPost("/auth/login", { email, password });
         console.log(result);
 
         if (result.errorMessage) {
             toastr.error(result.errorMessage);
             return;
-        } 
-        
+        }
+
         if (result.data) {
-            toastr.success(result.data);
-            navigate("/");
+            const success = await refreshSession();
+
+            if (success) {
+                toastr.success(result.data);
+                navigate("/");
+            } else {
+                toastr.error("Could not retrieve session");
+            }
         }
     }
-
 </script>
 
 <h1>Login</h1>

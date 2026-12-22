@@ -4,28 +4,16 @@
   import Login from "./pages/Login/Login.svelte";
   import Signup from "./pages/Signup/Signup.svelte";
   import Profile from "./pages/Profile/Profile.svelte";
-  import { user } from "./stores/authStore.js";
+  import { refreshSession, user } from "./stores/authStore.js";
   import { onMount } from "svelte";
-  import { fetchGet } from "./util/fetch.js";
-  
+
   import toastr from "toastr";
   import "toastr/build/toastr.min.css";
-  
 
   const url = "";
 
   onMount(async () => {
-    const result = await fetchGet("/auth/session");
-    console.log(result);
-
-    if (result.errorMessage) {
-      user.set(null);
-      return;
-    }
-
-    if (result.data) {
-      user.set(result.data);
-    }
+    await refreshSession();
   });
 
   toastr.options = {
@@ -33,7 +21,6 @@
     timeOut: 2500,
     preventDuplicates: true,
   };
-  
 </script>
 
 <Router {url}>
@@ -54,9 +41,12 @@
   </header>
 
   <div>
-    <Route path="/login"><Login /></Route>
-    <Route path="/signup"><Signup /></Route>
-    <Route path="/"><Home /></Route>
-    <Route path="/profile"><Profile /></Route>
+    {#if $user}
+      <Route path="/"><Home /></Route>
+      <Route path="/profile"><Profile /></Route>
+    {:else}
+      <Route path="/login"><Login /></Route>
+      <Route path="/signup"><Signup /></Route>
+    {/if}
   </div>
 </Router>
