@@ -2,7 +2,7 @@
     // --------------------- ABOUT ME ---------------------
     // Bio and editing bio
 
-    const { bio, onSaveBio } = $props();
+    const { bio, isOwnProfile, onSaveBio } = $props();
 
     let isEditingBio = $state(false);
     let bioDraft = $state("");
@@ -51,7 +51,9 @@
         {:else}
             <p>{bio}</p>
 
-            <button onclick={startBioEditing}>Edit bio</button>
+            {#if isOwnProfile}
+                <button onclick={startBioEditing}>Edit bio</button>
+            {/if}
         {/if}
     </div>
 </section>

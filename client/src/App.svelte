@@ -1,14 +1,15 @@
 <script>
   import { Router, Route, Link } from "svelte-routing";
+  import { onMount } from "svelte";
+  import toastr from "toastr";
+  import "toastr/build/toastr.min.css";
+
   import Home from "./pages/Home/Home.svelte";
   import Login from "./pages/Login/Login.svelte";
   import Signup from "./pages/Signup/Signup.svelte";
-  import Profile from "./pages/Profile/Profile.svelte";
+  import MyProfile from "./pages/MyProfile/MyProfile.svelte";
+  import UserProfile from "./pages/UserProfile/UserProfile.svelte";
   import { refreshSession, user } from "./stores/authStore.js";
-  import { onMount } from "svelte";
-
-  import toastr from "toastr";
-  import "toastr/build/toastr.min.css";
 
   const url = "";
 
@@ -43,7 +44,10 @@
   <div>
     {#if $user}
       <Route path="/"><Home /></Route>
-      <Route path="/profile"><Profile /></Route>
+      <Route path="/profile"><MyProfile /></Route>
+      <Route path="/profile/:userId" let:params>
+        <UserProfile userId={params.userId} />
+      </Route>
     {:else}
       <Route path="/login"><Login /></Route>
       <Route path="/signup"><Signup /></Route>

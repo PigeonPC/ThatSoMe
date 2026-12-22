@@ -1,8 +1,8 @@
 <script>
     // --------------------- PROFILE DETAILS ---------------------
-    // Name, mood, status and editing
+    // Name, mood, status and editing (only own profile)
 
-    const { profile, moods, onSaveProfile } = $props();
+    const { profile, moods, isOwnProfile, onSaveProfile } = $props();
 
     let isEditing = $state(false);
     let profileDraft = $state(null);
@@ -27,7 +27,6 @@
             isEditing = false;
         }
     }
-    
 </script>
 
 <section class="window">
@@ -37,7 +36,7 @@
         {#if isEditing}
             <form onsubmit={saveEdit}>
                 <fieldset>
-                    <label for="display_name"> Display name </label>
+                    <label for="display_name">Display name</label>
                     <input
                         type="text"
                         id="display_name"
@@ -57,7 +56,7 @@
                         {/each}
                     </select>
 
-                    <label for="personal_message"> Personal message </label>
+                    <label for="personal_message">Personal message</label>
                     <input
                         type="text"
                         id="personal_message"
@@ -75,14 +74,18 @@
             <h1>{profile.display_name}</h1>
             <p>@{profile.username}</p>
 
-            <p>
-                Mood: {profile.mood_name ?? "No mood"}
-                {profile.mood_emoticon ?? ""}
-            </p>
+            {#if profile.mood_name !== undefined}
+                <p>
+                    Mood: {profile.mood_name ?? "No mood"}
+                    {profile.mood_emoticon ?? ""}
+                </p>
 
-            <p>{profile.personal_message}</p>
+                <p>{profile.personal_message}</p>
+            {/if}
 
-            <button onclick={startEditing}>Edit profile</button>
+            {#if isOwnProfile}
+                <button onclick={startEditing}>Edit profile</button>
+            {/if}
         {/if}
     </div>
 </section>

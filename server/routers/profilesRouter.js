@@ -43,6 +43,75 @@ router.get('/api/profiles/me', isAuthenticated, (req, res) => {
 });
 
 // ===========================================
+// GET other users profile - check if friend or not
+// ===========================================
+router.get('/api/profiles/:userId', isAuthenticated, (req, res) => {
+    const providedUserId = Number(req.params.userId);
+    const userId = req.session.userId;
+
+    try {
+        const friendProfile = db.prepare(`
+        SELECT 
+            profiles.user_id,
+            profiles.display_name,
+            profiles.bio,
+            profiles.avatar,
+            users.username,
+            profile_themes.background_color,
+            profile_themes.surface_color,
+            profile_themes.title_bar_color,
+            profile_themes.accent_color,
+            profile_themes.surface_text_color,
+            profile_themes.title_bar_text_color
+        FROM profiles
+        INNER JOIN users ON profiles.user_id = users.id
+        LEFT JOIN profile_themes ON profiles.user_id = profile_themes.user_id
+        WHERE profiles.user_id = ?
+        `).get(providedUserId)
+
+        if (!friendProfile) {
+            return res.status(404).send({ errorMessage: "Profile not found" });
+        }
+
+        const friendship = db.prepare(`
+        SELECT id
+        FROM friendships
+        WHERE status = 'accepted'
+        AND (
+            (requester_id = ? AND receiver_id = ?)
+            OR
+            (requester_id = ? AND receiver_id = ?)
+        )
+        `).get(userId, providedUserId, providedUserId, userId);
+
+        if (friendship || userId === providedUserId) {
+            const friendshipProfile = db.prepare(`
+            SELECT 
+                profiles.personal_message,
+                moods.name AS mood_name,
+                moods.emoticon AS mood_emoticon
+            FROM profiles
+            LEFT JOIN moods ON profiles.mood_id = moods.id
+            WHERE profiles.user_id = ?
+    `).get(providedUserId);
+
+            return res.send({
+                data: { ...friendProfile, ...friendshipProfile }
+            });
+        }
+
+        res.send({ data: friendProfile });
+    }
+
+    catch (error) {
+        res.status(500).send({ errorMessage: "Could not retrieve profile" });
+    }
+
+
+});
+
+
+// ===========================================
 // PATCH: update profile - display name, bio, personal message, mood
 // ===========================================
 router.patch('/api/profiles/me', isAuthenticated, (req, res) => {
